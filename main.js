@@ -196,7 +196,7 @@ async function testObtenerPokemons() {
 testObtenerPokemons();
 
 // PRO-006: Cronómetro Interactivo con BOM: setInterval, clearInterval y Formato MM:SS
-const timerElement = document.getElementById('timer');
+const timerElement = document.getElementById("timer");
 
 //Variables de estado del tiempo
 // let secondsElapsed = 0;
@@ -209,10 +209,10 @@ let timerRunning = false;
 function formatTime(totalSeconds) {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
-  
-  const formattedMinutes = String(minutes).padStart(2, '0');
-  const formattedSeconds = String(seconds).padStart(2, '0');
-  
+
+  const formattedMinutes = String(minutes).padStart(2, "0");
+  const formattedSeconds = String(seconds).padStart(2, "0");
+
   return `${formattedMinutes}:${formattedSeconds}`;
 }
 
@@ -222,7 +222,7 @@ function formatTime(totalSeconds) {
 function startTimer() {
   if (timerRunning) return;
   timerRunning = true;
-  
+
   timerInterval = window.setInterval(() => {
     secondsElapsed++;
     if (timerElement) {
@@ -240,14 +240,64 @@ function stopTimer() {
 }
 
 // pruebas con el boton reset
-const resetButton = document.getElementById('restart-btn');
-resetButton.addEventListener('click', () => {
-    if (timerRunning && timerInterval!=null ) {
-      stopTimer();  
-    } else {
-      startTimer();
-    }     
+const resetButton = document.getElementById("restart-btn");
+resetButton.addEventListener("click", () => {
+  if (timerRunning && timerInterval != null) {
+    stopTimer();
+  } else {
+    startTimer();
+  }
 });
 
+// PRO-007: Programación Orientada a Objetos en ES6: Clases MemoryGame y Card
 
+/**
+ * Clase que representa una carta individual en PokéMatch Pro
+ */
+class Card {
+  constructor(name, image) {
+    this.name = name; // Nombre del Pokémon
+    this.image = image; // URL del sprite de la PokéAPI
+    this.isFlipped = false; // Estado de giro
+    this.isMatched = false; // Estado de emparejamiento
+  }
+}
 
+/**
+ * Clase principal que gestiona la lógica del juego de memoria
+ */
+class MemoryGame {
+  constructor(totalPairs = 6) {
+    this.totalPairs = totalPairs;
+    this.moves = 0;
+    this.matchedPairs = 0;
+    this.hasFlippedCard = false;
+    this.lockBoard = false;
+    this.firstCard = null;
+    this.secondCard = null;
+    this.cards = [];
+  }
+
+  /**
+   * Reinicia los valores de la partida
+   */
+  resetGame() {
+    this.moves = 0;
+    this.matchedPairs = 0;
+    this.hasFlippedCard = false;
+    this.lockBoard = false;
+    this.firstCard = null;
+    this.secondCard = null;
+    console.log("[MemoryGame] Partida reiniciada.");
+  }
+}
+
+// Instanciación del juego y prueba de clases
+const gameInstance = new MemoryGame(6);
+const testCard = new Card(
+  "pikachu",
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
+);
+
+console.log("Instancia de MemoryGame creada:", gameInstance);
+console.log("Instancia de Card creada:", testCard);
